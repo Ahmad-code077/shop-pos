@@ -6,6 +6,8 @@ Offline point of sale and inventory for a small shop: bills, stock, udhaar (cust
 
 **Built with:** Next.js, Express, Prisma and SQLite (Node.js 22 or newer).
 
+**Status and what is left to do:** see [docs/PROJECT-STATUS.md](docs/PROJECT-STATUS.md).
+
 
 ## First time (and after every code update)
 

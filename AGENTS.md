@@ -1,7 +1,12 @@
-# AGENTS.md — NodeDR POS
+# AGENTS.md — Shop POS
 
-## Integrating with NodeDR POS
-Read [`prompts/AI_INTEGRATION_PROMPT.md`](prompts/AI_INTEGRATION_PROMPT.md). Essentials: REST at `/api/external` and MCP at `/mcp`, both with scoped `nk_live_…` keys from Settings → Integrations; products need a SKU; call server-side only; webhooks are HMAC-signed; there is no OpenAPI spec or SDK. Schemas: [`docs/API.md`](docs/API.md), [`docs/CUSTOM_STORE.md`](docs/CUSTOM_STORE.md). Self-hosted: ask for the shop URL and key, never invent or commit them.
+Read [`docs/PROJECT-STATUS.md`](docs/PROJECT-STATUS.md) first: what is done, what is left (and what input the shop owner still has to give), how to run and test, and traps already found.
 
-## Working on this repo
-Default branch `master`. See `CONTRIBUTING.md`. No Co-Authored-By trailers.
+## Rules for working on this repo
+
+- Default branch `main`. Keep changes small; run the checks in `docs/PROJECT-STATUS.md` before committing.
+- The shop runs offline on one Windows PC. Do not add calls to outside services unless they sit behind `ALLOW_INTERNET`.
+- Screen text goes in `frontend/lib/locales/en.ts` (with the same key in `es.ts`), in plain words a non-technical shopkeeper understands.
+- Features this shop does not use are hidden with switches in `frontend/lib/shopProfile.ts`, not deleted.
+- Never open the live `pos.db` with the app's own `better-sqlite3` inside the running server (see "Traps" in the status notes).
+- Keep the AGPL-3.0 `LICENSE` and the NodeDR credit.
